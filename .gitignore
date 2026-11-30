@@ -1,0 +1,11 @@
+build*/
+*.exe
+*.o
+*.obj
+*.a
+*.so
+*.dll
+reflection_demo.svg
+.vscode/
+.idea/
+.DS_Store

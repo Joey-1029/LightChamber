@@ -1,6 +1,8 @@
 #include "light_maze_ui.hpp"
 #include "optics.hpp"
 
+namespace light_maze_ui { bool checkInteraction(const Level& level, Evaluate evaluate); }
+
 namespace {
 namespace ui = light_maze_ui;
 
@@ -64,7 +66,8 @@ int main(int argc, char** argv) {
         level.surfaces[4].b = {600, 400};
         const auto result = evaluate(level);
         return result.segments.size() == 2 && result.interactions.size() == 1 &&
-               result.illuminated.front() && !result.reachedLimit ? 0 : 1;
+               result.illuminated.front() && !result.reachedLimit &&
+               ui::checkInteraction(levels.front(), evaluate) ? 0 : 1;
     }
     ui::run(levels, evaluate, 1000, 600);
 }

@@ -41,8 +41,13 @@ public:
         while (cv::getWindowProperty(window, cv::WND_PROP_AUTOSIZE) >= 0) {
             draw();
             const int key = cv::waitKey(16);
+            if (!handleKey(key)) return;
+        }
+    }
+
+    bool handleKey(int key) {
             switch (key < 0 ? key : key & 255) {
-                case 27: return;
+                case 27: return false;
                 case 'r': case 'R': reset(); break;
                 case 'h': case 'H': theory_ = !theory_; break;
                 case 'a': case 'A': rotate(-1); break;
@@ -52,7 +57,33 @@ public:
                     break;
                 default: break;
             }
-        }
+        return true;
+    }
+
+    bool checkInteraction() {
+        const Point center{500, 300};
+        if (cleared() || !handleKey('n') || index_ != 0) return false;
+        handleMouse(cv::EVENT_LBUTTONDOWN, {100, 100}, cv::EVENT_FLAG_LBUTTON);
+        if (dragging_) return false;
+        handleMouse(cv::EVENT_LBUTTONDOWN, center, cv::EVENT_FLAG_LBUTTON);
+        if (!dragging_ || selected_ != 4) return false;
+        handleMouse(cv::EVENT_MOUSEMOVE, {510, 310}, cv::EVENT_FLAG_LBUTTON);
+        handleMouse(cv::EVENT_LBUTTONUP, {510, 310}, 0);
+        if (!dirty_ || dragging_ || level_.surfaces[4].a.x != 410) return false;
+        handleKey('a');
+        if (level_.surfaces[4].a.y <= 230) return false;
+        handleKey('h');
+        if (!theory_) return false;
+        handleKey('r');
+        if (selected_ != level_.surfaces.size() || level_.surfaces[4].a.x != 400 ||
+            level_.surfaces[4].a.y != 220 || cleared()) return false;
+        handleMouse(cv::EVENT_LBUTTONDOWN, center, cv::EVENT_FLAG_LBUTTON);
+        handleMouse(cv::EVENT_LBUTTONUP, center, 0);
+        handleKey('d');
+        refresh();
+        if (!cleared() || path_.interactions.empty()) return false;
+        handleKey('n');
+        return index_ == 1 && !cleared() && !handleKey(27);
     }
 
     static void mouse(int event, int x, int y, int flags, void* context) {
@@ -185,6 +216,11 @@ private:
     Point previous_{};
     bool dragging_ = false, theory_ = false, dirty_ = false;
 };
+}
+
+bool checkInteraction(const Level& level, Evaluate evaluate) {
+    const std::vector<Level> levels{level, level};
+    return Game(levels, std::move(evaluate), 1000, 600).checkInteraction();
 }
 
 void run(const std::vector<Level>& levels, Evaluate evaluate, int width, int height) {

@@ -1,7 +1,7 @@
 # LightChamber 光路迷城
 
 计算机图形学三人课程项目，运行目标为 VirtualBox Ubuntu。
-当前已整合光路算法与同学 A 的 OpenCV 交互界面，包含一个镜面反射示例关卡。
+已完成光路算法、同学 A 的 OpenCV 交互界面，以及同学 B 的三关正式关卡与效果评估。
 
 ## Ubuntu 构建与运行
 
@@ -21,8 +21,35 @@
     ctest --output-on-failure
     ./light_maze_game
 
+测试包含算法检查（optics_tests）、关卡检查（levels_tests）与交互自检（game_integration）。
 静态示例运行 ./light_maze_demo，生成 reflection_demo.svg。
-仅编译算法时，在 build 目录执行 cmake -DLIGHT_MAZE_BUILD_GAME=OFF ..。
+仅编译算法与关卡时，在 build 目录执行 cmake -DLIGHT_MAZE_BUILD_GAME=OFF ..。
+
+## 三个关卡
+
+| 关 | 目标 | 初始配置 | 参考正解 |
+| --- | --- | --- | --- |
+| 1 Mirror link | 一面镜面把水平光束转成竖直向下，点亮 R1 | 镜面 20 度 | 镜面 45 度（同中点，按 D 五次） |
+| 2 Double bounce | 两面镜面折两次光路，点亮 R1 与 R2 | 镜面 25 度 / 60 度，水平光束被隔墙截断 | 两面镜面均 45 度，右行、下行、再右行 |
+| 3 Glass slab | 固定矩形玻璃块（n=1.52，倾角 40 度）后的折射，点亮 R1 | 镜面 55 度 | 镜面 45 度，折射后出射光平行下移 25.7 px |
+
+可动镜面只能绕中点每次旋转 5 度（A/D）和拖动平移，因此正解角度与初始角度之差都是 5 度的整数倍。
+关卡数据、参考正解与求值入口都在 src/levels.cpp，`--check` 与 levels_tests 会验证初始未通关、正解全部点亮。
+
+## 出图与取数
+
+    ./light_maze_lab ../docs/figures
+
+生成 docs/figures 下的对比图与 CSV：
+
+- level_1.svg 至 level_3.svg：三关初始光路与参考正解光路对比
+- angle_sweep.svg：第 1 关镜面角度 35 至 55 度扫描
+- incidence_fan.svg：同一入射点、入射角 20/30/40/50 度进入 n=1.52 玻璃平板
+- snell_curve.svg：折射角与入射角曲线，标出玻璃射向空气的临界角 41.1 度
+- index_sweep.svg：第 3 关正解光路在不同折射率下的出射位置对比
+- *.csv：上述扫描的原始数值，可直接用于报告
+
+该工具只依赖 optics 与 levels，不需要 OpenCV，Windows 与 Ubuntu 都能编译。
 
 ## 操作
 
@@ -31,20 +58,19 @@
 - R 重置当前关卡。
 - H 切换法线、入射与出射方向标注。
 - 通关后 Enter/N 进入下一关，Esc 退出。
-- 当前只有一个示例关卡，正式三关由 B 同学接入。
+- 玻璃块固定，由关卡配置提供，交互中不可移动。
 
 ## 分工与代码位置
 
 - 周湛蓝负责 src/optics.hpp、src/optics.cpp、tests/optics_tests.cpp，以及编译整合。
 - 同学 A 负责 src/light_maze_ui.hpp、src/light_maze_ui.cpp 与 src/game.cpp 的交互接入。
-- 同学 B 负责正式关卡及正确解配置，现阶段从 src/game.cpp 的 demonstrationLevels() 接入。
-- docs 中保留分工文档及 A 同学提交的报告与接入说明。
+- 同学 B 负责 src/levels.hpp、src/levels.cpp（三关配置与正解）、tests/levels_tests.cpp、tools/level_lab.cpp 与 docs/figures 的对比图。
+- docs 中保留分工文档、A 同学的报告与接入说明、B 同学的报告与接入说明。
 
-接口说明见 optics.hpp 和 light_maze_ui.hpp。
+接口说明见 optics.hpp、light_maze_ui.hpp 与 levels.hpp。
 坐标 x 向右、y 向下。镜面使用线段，玻璃使用闭合多边形边界。
 玻璃块互不重叠、不嵌套，同块玻璃所有边共享非负 objectId 与折射率。
 光源从空气中出发，接收器为非吸收式圆形探测器。
-当前交互只允许移动镜面，玻璃由关卡固定配置。
 
 ## GitHub 协作
 
@@ -53,8 +79,8 @@
 
     git switch -c feature/levels
     # 修改文件并完成本地编译检查
-    git add src/game.cpp
-    git commit -m "Add puzzle levels"
+    git add src/levels.cpp src/levels.hpp tools tests CMakeLists.txt README.md docs
+    git commit -m "Add three puzzle levels and comparison figures"
     git push -u origin feature/levels
 
 随后在 GitHub 创建 Pull Request，合入 main 后其他成员再拉取。
@@ -68,5 +94,8 @@
 交互适配器 --check 也在不启动窗口的独立检查中通过。
 本次未在 Ubuntu/OpenCV 实机运行完整窗口，键鼠操作仍需实机复核。
 
+关卡部分由 B 同学交付：三关初始配置、参考正解、levels_tests 全部检查通过，level_lab 在宿主机生成对比图与数据表。
+
 A 同学交付说明记录 Ubuntu 18.04、g++ 7.5、CMake 3.10.2、OpenCV 3.2.0 上的测试通过情况，该记录由 A 同学提供。
+B 同学的编译与检查记录见 docs/同学B报告与接入说明.md。
 最终报告中的验证结论应以小组实际运行记录为准。

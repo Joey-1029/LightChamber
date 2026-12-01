@@ -1,0 +1,29 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='800' viewBox='0 0 1000 800'>
+<rect x='0' y='0' width='1000' height='800' fill='#0d1522'/>
+<text x='24' y='42' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='24' fill='#e8ecf3' text-anchor='start' font-weight='bold'>第 1 关　镜面角度扫描</text>
+<text x='24' y='70' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='13' fill='#8d9aab' text-anchor='start'>同一面镜面绕中点每 5 度旋转一次，观察接收器 R1（半径 15 px）是否点亮</text>
+<line x1='20' y1='112' x2='980' y2='112' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='980' y1='112' x2='980' y2='672' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='980' y1='672' x2='20' y2='672' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='20' y1='672' x2='20' y2='112' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='396.634' y1='354.378' x2='603.366' y2='429.622' stroke='#f6ecd9' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='396.634' y1='354.378' x2='603.366' y2='429.622' stroke='#f6ecd9' stroke-width='3' stroke-linecap='round'/>
+<circle cx='500' cy='592' r='15' stroke='#f6ecd9' stroke-width='2' fill='none'/>
+<line x1='100' y1='392' x2='500' y2='392' stroke='#c8d4e4' stroke-width='2' stroke-linecap='round'/>
+<line x1='500' y1='392' x2='601.912' y2='672' stroke='#ef5b5b' stroke-width='2.4' stroke-linecap='round'/>
+<line x1='500' y1='392' x2='549.372' y2='672' stroke='#ffa94d' stroke-width='2.4' stroke-linecap='round'/>
+<line x1='500' y1='392' x2='500' y2='672' stroke='#4ee39b' stroke-width='2.4' stroke-linecap='round'/>
+<line x1='500' y1='392' x2='450.628' y2='672' stroke='#63b3ff' stroke-width='2.4' stroke-linecap='round'/>
+<line x1='500' y1='392' x2='398.088' y2='672' stroke='#c084fc' stroke-width='2.4' stroke-linecap='round'/>
+<line x1='30' y1='724' x2='56' y2='724' stroke='#ef5b5b' stroke-width='4' stroke-linecap='round'/>
+<text x='62' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#ef5b5b' text-anchor='start'>35 度</text>
+<line x1='180' y1='724' x2='206' y2='724' stroke='#ffa94d' stroke-width='4' stroke-linecap='round'/>
+<text x='212' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#ffa94d' text-anchor='start'>40 度</text>
+<line x1='330' y1='724' x2='356' y2='724' stroke='#4ee39b' stroke-width='4' stroke-linecap='round'/>
+<text x='362' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#4ee39b' text-anchor='start'>45 度（正解）</text>
+<line x1='480' y1='724' x2='506' y2='724' stroke='#63b3ff' stroke-width='4' stroke-linecap='round'/>
+<text x='512' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#63b3ff' text-anchor='start'>50 度</text>
+<line x1='630' y1='724' x2='656' y2='724' stroke='#c084fc' stroke-width='4' stroke-linecap='round'/>
+<text x='662' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#c084fc' text-anchor='start'>55 度</text>
+<text x='24' y='758' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>只有 45 度点亮 R1；±5 度时最近距离 34.7 px、±10 度时 68.4 px，均大于接收器半径 15 px。</text>
+</svg>

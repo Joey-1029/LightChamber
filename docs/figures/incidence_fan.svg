@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='800' viewBox='0 0 1000 800'>
+<rect x='0' y='0' width='1000' height='800' fill='#0d1522'/>
+<text x='24' y='42' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='24' fill='#e8ecf3' text-anchor='start' font-weight='bold'>玻璃平板　不同入射角对比</text>
+<text x='24' y='70' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='13' fill='#8d9aab' text-anchor='start'>同一入射点 P、同一块玻璃（n=1.52，厚 120 px），入射角 20 / 30 / 40 / 50 度</text>
+<polygon points='720,492 280,492 280,372 720,372' fill='#f0c96b' fill-opacity='0.16' stroke='#f0c96b' stroke-width='2.5'/>
+<line x1='720' y1='492' x2='280' y2='492' stroke='#f0c96b' stroke-width='2.5' stroke-linecap='round'/>
+<line x1='280' y1='492' x2='280' y2='372' stroke='#f0c96b' stroke-width='2.5' stroke-linecap='round'/>
+<line x1='280' y1='372' x2='720' y2='372' stroke='#f0c96b' stroke-width='2.5' stroke-linecap='round'/>
+<line x1='720' y1='372' x2='720' y2='492' stroke='#f0c96b' stroke-width='2.5' stroke-linecap='round'/>
+<line x1='20' y1='112' x2='980' y2='112' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='980' y1='112' x2='980' y2='672' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='980' y1='672' x2='20' y2='672' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='20' y1='672' x2='20' y2='112' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<text x='526' y='364' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='15' fill='#f6ecd9' text-anchor='start'>P</text>
+<line x1='417.915' y1='146.474' x2='500' y2='372' stroke='#63b3ff' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='500' y1='372' x2='527.712' y2='492' stroke='#63b3ff' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='527.712' y1='492' x2='593.227' y2='672' stroke='#63b3ff' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='380' y1='164.154' x2='500' y2='372' stroke='#4ee39b' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='500' y1='372' x2='541.8' y2='492' stroke='#4ee39b' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='541.8' y1='492' x2='645.723' y2='672' stroke='#4ee39b' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='345.731' y1='188.149' x2='500' y2='372' stroke='#ffa94d' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='500' y1='372' x2='556' y2='492' stroke='#ffa94d' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='556' y1='492' x2='707.038' y2='672' stroke='#ffa94d' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='316.149' y1='217.731' x2='500' y2='372' stroke='#c084fc' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='500' y1='372' x2='570.02' y2='492' stroke='#c084fc' stroke-width='2.2' stroke-linecap='round'/>
+<line x1='570.02' y1='492' x2='784.535' y2='672' stroke='#c084fc' stroke-width='2.2' stroke-linecap='round'/>
+<text x='24' y='700' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>四束光都从同一入射点 P 进入玻璃：入射角越大，折射角越大，出射光平移越多。</text>
+<text x='24' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#63b3ff' text-anchor='start'>20 度入射 → 折射 13.0 度（光线偏离 7.0 度）</text>
+<text x='24' y='752' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#4ee39b' text-anchor='start'>30 度入射 → 折射 19.2 度（光线偏离 10.8 度）</text>
+<text x='24' y='774' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#ffa94d' text-anchor='start'>40 度入射 → 折射 25.0 度（光线偏离 15.0 度）</text>
+<text x='24' y='796' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#c084fc' text-anchor='start'>50 度入射 → 折射 30.3 度（光线偏离 19.7 度）</text>
+</svg>

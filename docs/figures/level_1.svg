@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='800' viewBox='0 0 1000 800'>
+<rect x='0' y='0' width='1000' height='800' fill='#0d1522'/>
+<text x='24' y='42' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='24' fill='#e8ecf3' text-anchor='start' font-weight='bold'>第 1 关　Mirror link</text>
+<text x='24' y='70' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='13' fill='#8d9aab' text-anchor='start'>红色：初始光路　绿色：参考正解光路　虚线：镜面初始角度　实线：镜面正解角度</text>
+<line x1='20' y1='112' x2='980' y2='112' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='980' y1='112' x2='980' y2='672' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='980' y1='672' x2='20' y2='672' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='20' y1='672' x2='20' y2='112' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='422.218' y1='314.218' x2='577.782' y2='469.782' stroke='#f6ecd9' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='396.634' y1='354.378' x2='603.366' y2='429.622' stroke='#f6ecd9' stroke-width='2.5' stroke-linecap='round' stroke-dasharray='7 7'/>
+<line x1='422.218' y1='314.218' x2='577.782' y2='469.782' stroke='#4ee39b' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='100' y1='392' x2='500' y2='392' stroke='#ef5b5b' stroke-width='2' stroke-linecap='round'/>
+<line x1='500' y1='392' x2='833.691' y2='672' stroke='#ef5b5b' stroke-width='2' stroke-linecap='round'/>
+<line x1='100' y1='392' x2='500' y2='392' stroke='#4ee39b' stroke-width='2.6' stroke-linecap='round'/>
+<line x1='500' y1='392' x2='500' y2='672' stroke='#4ee39b' stroke-width='2.6' stroke-linecap='round'/>
+<circle cx='100' cy='392' r='6' stroke='#4ec8ff' stroke-width='1.5' fill='#4ec8ff'/>
+<text x='112' y='384' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#4ec8ff' text-anchor='start'>S</text>
+<circle cx='500' cy='592' r='15' stroke='#4ee39b' stroke-width='2' fill='rgba(78,227,155,0.16)'/>
+<text x='500' y='568' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='13' fill='#4ee39b' text-anchor='middle'>R1 亮</text>
+<text x='24' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>初始：镜面 20 度，反射光斜落右下墙面，接收器未亮。</text>
+<text x='24' y='754' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>正解：镜面 45 度（按 D 五次），光束竖直下落点亮 R1，共 2 段光路。</text>
+<text x='24' y='778' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>容差：正解两侧各 5 度都会错过，最近距离 34.7 px 大于半径 15 px。</text>
+</svg>

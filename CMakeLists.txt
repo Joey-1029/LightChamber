@@ -11,11 +11,22 @@ add_executable(optics_tests tests/optics_tests.cpp)
 target_link_libraries(optics_tests optics)
 add_test(NAME optics_tests COMMAND optics_tests)
 
+# 关卡与效果评估模块（同学 B）：三关数据、参考正解与求值入口
+add_library(levels src/levels.cpp)
+target_link_libraries(levels PUBLIC optics)
+add_executable(levels_tests tests/levels_tests.cpp)
+target_link_libraries(levels_tests PRIVATE levels)
+add_test(NAME levels_tests COMMAND levels_tests)
+
+# 出图与取数工具：生成三关对比图、角度与折射率对比图、CSV 数据表
+add_executable(light_maze_lab tools/level_lab.cpp)
+target_link_libraries(light_maze_lab PRIVATE levels)
+
 option(LIGHT_MAZE_BUILD_GAME "Build the OpenCV game interface" ON)
 if(LIGHT_MAZE_BUILD_GAME)
     find_package(OpenCV REQUIRED COMPONENTS core imgproc highgui)
     add_executable(light_maze_game src/game.cpp src/light_maze_ui.cpp)
     target_include_directories(light_maze_game PRIVATE ${OpenCV_INCLUDE_DIRS})
-    target_link_libraries(light_maze_game PRIVATE optics ${OpenCV_LIBS})
+    target_link_libraries(light_maze_game PRIVATE optics levels ${OpenCV_LIBS})
     add_test(NAME game_integration COMMAND light_maze_game --check)
 endif()

@@ -1,0 +1,30 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='800' viewBox='0 0 1000 800'>
+<rect x='0' y='0' width='1000' height='800' fill='#0d1522'/>
+<text x='24' y='42' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='24' fill='#e8ecf3' text-anchor='start' font-weight='bold'>第 2 关　Double bounce</text>
+<text x='24' y='70' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='13' fill='#8d9aab' text-anchor='start'>红色：初始光路　绿色：参考正解光路　虚线：镜面初始角度　实线：镜面正解角度</text>
+<line x1='20' y1='112' x2='980' y2='112' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='980' y1='112' x2='980' y2='672' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='980' y1='672' x2='20' y2='672' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='20' y1='672' x2='20' y2='112' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='480' y1='212' x2='480' y2='512' stroke='#5f6b7d' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='222.218' y1='214.218' x2='377.782' y2='369.782' stroke='#f6ecd9' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='222.218' y1='484.218' x2='377.782' y2='639.782' stroke='#f6ecd9' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='200.306' y1='245.512' x2='399.694' y2='338.488' stroke='#f6ecd9' stroke-width='2.5' stroke-linecap='round' stroke-dasharray='7 7'/>
+<line x1='222.218' y1='214.218' x2='377.782' y2='369.782' stroke='#4ee39b' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='245' y1='466.737' x2='355' y2='657.263' stroke='#f6ecd9' stroke-width='2.5' stroke-linecap='round' stroke-dasharray='7 7'/>
+<line x1='222.218' y1='484.218' x2='377.782' y2='639.782' stroke='#4ee39b' stroke-width='3.5' stroke-linecap='round'/>
+<line x1='100' y1='292' x2='300' y2='292' stroke='#ef5b5b' stroke-width='2' stroke-linecap='round'/>
+<line x1='300' y1='292' x2='480' y2='506.516' stroke='#ef5b5b' stroke-width='2' stroke-linecap='round'/>
+<line x1='100' y1='292' x2='300' y2='292' stroke='#4ee39b' stroke-width='2.6' stroke-linecap='round'/>
+<line x1='300' y1='292' x2='300' y2='562' stroke='#4ee39b' stroke-width='2.6' stroke-linecap='round'/>
+<line x1='300' y1='562' x2='980' y2='562' stroke='#4ee39b' stroke-width='2.6' stroke-linecap='round'/>
+<circle cx='100' cy='292' r='6' stroke='#4ec8ff' stroke-width='1.5' fill='#4ec8ff'/>
+<text x='112' y='284' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#4ec8ff' text-anchor='start'>S</text>
+<circle cx='300' cy='442' r='13' stroke='#4ee39b' stroke-width='2' fill='rgba(78,227,155,0.16)'/>
+<text x='300' y='420' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='13' fill='#4ee39b' text-anchor='middle'>R1 亮</text>
+<circle cx='700' cy='562' r='15' stroke='#4ee39b' stroke-width='2' fill='rgba(78,227,155,0.16)'/>
+<text x='700' y='538' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='13' fill='#4ee39b' text-anchor='middle'>R2 亮</text>
+<text x='24' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>初始：水平光束在 x=480 处被隔墙截断，两个接收器都不亮。</text>
+<text x='24' y='754' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>正解：两面镜面均为 45 度，光路折两次（右行、下行、再右行），两个接收器同时点亮。</text>
+<text x='24' y='778' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>遮挡：第二段竖直光路从隔墙下沿 y=420 之外通过，第三段沿 y=470 右行。</text>
+</svg>

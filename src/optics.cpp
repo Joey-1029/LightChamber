@@ -79,6 +79,58 @@ TraceResult trace(const Scene& scene,Ray ray,int maxBounces,double maxDistance) 
     result.reachedLimit=true;
     return result;
 }
+
+std::vector<SpectralSegment> traceSpectrum(const Scene& scene, Ray ray) {
+    struct Branch { Ray ray; int medium; double index, energy, distance; int depth; };
+    std::vector<SpectralSegment> output;
+    for(double wavelength : {650.0, 550.0, 450.0}) {
+        std::vector<Branch> pending{{ray,-1,1.0,1.0,5000.0,0}};
+        int processed=0;
+        while(!pending.empty() && processed++<2048) {
+            Branch current=pending.back();
+            pending.pop_back();
+            if(current.energy<0.005 || current.depth>=32 || current.distance<=0) continue;
+            current.ray.direction=normalized(current.ray.direction);
+            auto path=trace(scene,current.ray,1,current.distance);
+            const auto segment=path.segments.front();
+            output.push_back({segment,wavelength,current.energy});
+            if(segment.surfaceId<0) continue;
+            const auto& surface=scene.surfaces[segment.surfaceId];
+            if(surface.material==Material::Wall) continue;
+            Vec2 edge=surface.b-surface.a;
+            Vec2 normal=normalized({-edge.y,edge.x});
+            if(dot(normal,current.ray.direction)>0) normal=normal*(-1);
+            double remaining=current.distance-std::hypot(segment.b.x-segment.a.x,segment.b.y-segment.a.y);
+            auto add=[&](Vec2 direction,int medium,double index,double energy) {
+                pending.push_back({{segment.b+direction*1e-6,direction},medium,index,
+                                   energy,remaining-1e-6,current.depth+1});
+            };
+            Vec2 reflection=reflect(current.ray.direction,normal);
+            if(surface.material==Material::Mirror) {
+                add(reflection,current.medium,current.index,current.energy);
+                continue;
+            }
+            bool leaving=current.medium==surface.objectId;
+            // Cauchy model: index is the reference index at 550 nm.
+            double micrometers=wavelength/1000;
+            double target=leaving?1.0:surface.index+
+                0.012*(1/(micrometers*micrometers)-1/(0.55*0.55));
+            Vec2 transmission;
+            if(!refract(current.ray.direction,normal,current.index,target,transmission)) {
+                add(reflection,current.medium,current.index,current.energy);
+                continue;
+            }
+            double ci=-dot(current.ray.direction,normal);
+            double ct=-dot(transmission,normal);
+            double rs=(current.index*ci-target*ct)/(current.index*ci+target*ct);
+            double rp=(target*ci-current.index*ct)/(target*ci+current.index*ct);
+            double fraction=std::max(0.0,std::min(1.0,(rs*rs+rp*rp)*0.5));
+            add(reflection,current.medium,current.index,current.energy*fraction);
+            add(transmission,leaving?-1:surface.objectId,target,current.energy*(1-fraction));
+        }
+    }
+    return output;
+}
 bool illuminated(const TraceResult& path,const Receiver& receiver) {
     if(receiver.radius<0) throw std::invalid_argument("Invalid receiver radius");
     for(const auto& segment:path.segments) {

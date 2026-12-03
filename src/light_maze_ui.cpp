@@ -4,6 +4,7 @@
 #include <opencv2/imgproc.hpp>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <stdexcept>
 #include <utility>
@@ -42,6 +43,10 @@ public:
             draw();
             const int key = cv::waitKey(16);
             if (!handleKey(key)) return;
+            if(cleared()) {
+                if(!waiting_) { waiting_=true; clearTime_=std::chrono::steady_clock::now(); }
+                if(std::chrono::steady_clock::now()-clearTime_>std::chrono::seconds(3)) advance();
+            } else waiting_=false;
         }
     }
 
@@ -49,11 +54,12 @@ public:
             switch (key < 0 ? key : key & 255) {
                 case 27: return false;
                 case 'r': case 'R': reset(); break;
+                case 'c': case 'C': level_.spectrum=!level_.spectrum; refresh(); break;
                 case 'h': case 'H': theory_ = !theory_; break;
                 case 'a': case 'A': rotate(-1); break;
                 case 'd': case 'D': rotate(1); break;
                 case 10: case 13: case 'n': case 'N':
-                    if (cleared() && index_ + 1 < levels_.size()) { ++index_; reset(); }
+                    if (cleared()) advance();
                     break;
                 default: break;
             }
@@ -97,7 +103,12 @@ private:
             throw std::logic_error("Evaluator must return one result per receiver");
     }
 
+    void advance() {
+        index_=(index_+1)%levels_.size();
+        reset();
+    }
     void reset() {
+        waiting_=false;
         level_ = levels_[index_];
         selected_ = level_.surfaces.size();
         dragging_ = false;
@@ -178,8 +189,20 @@ private:
                 cv::line(canvas, pixel(s.a), pixel(s.b), {255, 190, 60}, 9, cv::LINE_AA);
             cv::line(canvas, pixel(s.a), pixel(s.b), color, 3, cv::LINE_AA);
         }
-        for (const auto& segment : path_.segments)
-            cv::line(canvas, pixel(segment.a), pixel(segment.b), {45, 225, 255}, 2, cv::LINE_AA);
+        for (const auto& segment : path_.segments) {
+            cv::Scalar color(45,225,255);
+            if(segment.wavelength>0) {
+                double brightness=std::max(0.15,std::sqrt(segment.energy));
+                color=segment.wavelength>600?cv::Scalar(0,0,255):
+                    segment.wavelength>500?cv::Scalar(0,255,0):cv::Scalar(255,0,0);
+                color*=brightness;
+            }
+            if(segment.wavelength>0) {
+                cv::Mat beam=cv::Mat::zeros(canvas.size(),canvas.type());
+                cv::line(beam,pixel(segment.a),pixel(segment.b),color,2,cv::LINE_AA);
+                cv::add(canvas,beam,canvas);
+            } else cv::line(canvas,pixel(segment.a),pixel(segment.b),color,2,cv::LINE_AA);
+        }
         cv::circle(canvas, pixel(level_.source.origin), 6, {45, 225, 255}, -1, cv::LINE_AA);
         for (std::size_t i = 0; i < level_.receivers.size(); ++i) {
             const auto& r = level_.receivers[i];
@@ -199,10 +222,10 @@ private:
                         0.52, {226, 226, 226}, 1, cv::LINE_AA);
         };
         label(std::to_string(index_ + 1) + "/" + std::to_string(levels_.size()) + "  " + level_.name +
-              (cleared() ? (index_ + 1 == levels_.size() ? "  All levels cleared" :
-                            "  Level cleared - Enter/N for next") : "") +
+              (cleared() ? (index_ + 1 == levels_.size() ? "  Cleared - restarting in 3s" :
+                            "  Cleared - next in 3s / N") : "") +
               (path_.reachedLimit ? "  [Trace limit reached]" : ""), 22);
-        label("Drag mirror   A/D Rotate   R Reset   H Theory   Esc Exit", 46);
+        label("Drag mirror   A/D Rotate   R Reset   H Theory   C Spectrum   Esc Exit", 46);
         if (theory_) label("Cyan: normal   Orange: incoming   Green: outgoing", 69);
         cv::imshow(window, frame);
     }
@@ -214,6 +237,8 @@ private:
     Level level_;
     TraceView path_;
     Point previous_{};
+    bool waiting_=false;
+    std::chrono::steady_clock::time_point clearTime_;
     bool dragging_ = false, theory_ = false, dirty_ = false;
 };
 }

@@ -19,9 +19,10 @@ struct Level {
     Ray source;
     std::vector<Receiver> receivers;
     std::vector<std::size_t> movableMirrors;
+    bool spectrum=false;
 };
 
-struct Segment { Point a, b; };
+struct Segment { Point a, b; double wavelength=0; double energy=1; };
 struct Interaction { Point hit, normal, incoming, outgoing; };
 struct TraceView {
     std::vector<Segment> segments;

@@ -30,3 +30,7 @@ if(LIGHT_MAZE_BUILD_GAME)
     target_link_libraries(light_maze_game PRIVATE optics levels ${OpenCV_LIBS})
     add_test(NAME game_integration COMMAND light_maze_game --check)
 endif()
+
+add_executable(spectrum_tests tests/spectrum_tests.cpp)
+target_link_libraries(spectrum_tests PRIVATE optics)
+add_test(NAME spectrum_tests COMMAND spectrum_tests)

@@ -188,6 +188,21 @@ ui::TraceView evaluate(const ui::Level& level) {
         const optics::Receiver probe{{receiver.center.x, receiver.center.y}, receiver.radius};
         view.illuminated.push_back(optics::illuminated(path, probe));
     }
+    if(level.spectrum) {
+        view.segments.clear();
+        const auto spectrum=optics::traceSpectrum(scene,ray);
+        for(const auto& beam:spectrum)
+            view.segments.push_back({{beam.geometry.a.x,beam.geometry.a.y},
+                {beam.geometry.b.x,beam.geometry.b.y},beam.wavelength,beam.energy});
+        view.illuminated.clear();
+        for(const auto& receiver:level.receivers) {
+            optics::TraceResult visible;
+            for(const auto& beam:spectrum)
+                if(beam.energy>=0.05) visible.segments.push_back(beam.geometry);
+            view.illuminated.push_back(optics::illuminated(visible,
+                {{receiver.center.x,receiver.center.y},receiver.radius}));
+        }
+    }
     return view;
 }
 

@@ -25,5 +25,11 @@ struct TraceResult {
     bool reachedLimit=false;
 };
 TraceResult trace(const Scene& scene, Ray ray, int maxBounces=64, double maxDistance=5000);
+struct SpectralSegment {
+    Segment geometry;
+    double wavelength;
+    double energy;
+};
+std::vector<SpectralSegment> traceSpectrum(const Scene& scene, Ray ray);
 bool illuminated(const TraceResult& path, const Receiver& receiver);
 }

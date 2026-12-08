@@ -21,7 +21,7 @@
     ctest --output-on-failure
     ./light_maze_game
 
-测试包含算法检查（optics_tests）、关卡检查（levels_tests）与交互自检（game_integration）。
+测试包含 optics_tests、levels_tests、game_integration 和 spectrum_tests。game_integration 检查三关初始状态与参考解，不自动模拟键鼠交互。
 静态示例运行 ./light_maze_demo，生成 reflection_demo.svg。
 仅编译算法与关卡时，在 build 目录执行 cmake -DLIGHT_MAZE_BUILD_GAME=OFF ..。
 
@@ -92,7 +92,7 @@
 此次整合时确认 A 包中的算法源码、原算法测试和静态入口与组长原版完全一致。
 宿主机 MinGW C++14 的算法检查通过，静态示例可点亮接收器。
 交互适配器 --check 也在不启动窗口的独立检查中通过。
-本次未在 Ubuntu/OpenCV 实机运行完整窗口，键鼠操作仍需实机复核。
+2026年12月3日，组长在课程Ubuntu虚拟机完成四项测试，并实际验证三关、键鼠交互、光谱模式与自动循环，已提供截图及运行反馈。
 
 关卡部分由 B 同学交付：三关初始配置、参考正解、levels_tests 全部检查通过，level_lab 在宿主机生成对比图与数据表。
 
@@ -117,10 +117,22 @@ R 重置会取消切关计时。切关恢复下一关初始配置，光谱模式
 
 新增 spectrum_tests 检查色散顺序、分光支路、界面能量守恒和计算数量。
 原算法、三关与无窗口入口检查已在宿主机通过。
-本扩展尚未在 Ubuntu/OpenCV 图形窗口实机验证。
+扩展功能已由组长在Ubuntu实机验证。后续通关边界修订增加 reachedLimit 检查，该修订仍需在Ubuntu重新编译和复核。
 
 ## 最终交付材料
 
 排版检查后的报告、含视频和项目地址的PPT、逐页演讲稿及运行说明集中在 [deliverables](deliverables/README.md)。
 Word和PPTX请下载后查看，PPT视频使用已验证的Microsoft PowerPoint播放。
 报告已通过WPS渲染检查全部11页。
+
+## 版本对应说明
+
+18f842e 为小组在Ubuntu验证的功能基线；b0d10e0 为后续交付材料提交。两者的核心源码一致。当前修订统一视频说明，并为通关增加追踪上限条件。源码版本由最终压缩包内 VERSION.txt 记录，文档无需将后续材料提交误称为原实机测试版本。
+
+## 版本对应说明
+
+18f842e 为小组在Ubuntu验证的功能基线；b0d10e0 为后续交付材料提交。两者的核心源码一致。当前修订统一视频说明，并为通关增加追踪上限条件。源码版本由最终压缩包内 VERSION.txt 记录，文档无需将后续材料提交误称为原实机测试版本。
+
+## 版本对应说明
+
+18f842e 为小组在Ubuntu验证的功能基线；b0d10e0 为后续交付材料提交。两者的核心源码一致。当前修订统一视频说明，并为通关增加追踪上限条件。源码版本由最终压缩包内 VERSION.txt 记录，文档无需将后续材料提交误称为原实机测试版本。

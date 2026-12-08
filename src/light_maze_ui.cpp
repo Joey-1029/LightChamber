@@ -116,7 +116,7 @@ private:
     }
 
     bool cleared() const {
-        return !path_.illuminated.empty() &&
+        return !path_.reachedLimit && !path_.illuminated.empty() &&
             std::all_of(path_.illuminated.begin(), path_.illuminated.end(), [](bool v) { return v; });
     }
 

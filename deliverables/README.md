@@ -1,12 +1,10 @@
-# 最终交付材料
+# Final deliverables
 
-- 光路迷城_计算机图形学大作业实验报告.docx：已检查11页排版的最终报告。
-- 光路迷城_大作业汇报_含项目地址.pptx：含嵌入Demo视频及可点击的GitHub地址，建议下载后使用Microsoft PowerPoint放映。
-- 光路迷城_最终PPT配套逐页演讲稿.docx：逐页讲稿，含约3分29秒视频，全程约8分钟，第9页为答辩备用。
-- Ubuntu运行与演示.txt：首次编译、再次运行、通关和扩展功能操作。
+- Final_Report.docx：最终报告，已说明功能基线与材料版本。
+- Final_Presentation.pptx：含视频及GitHub地址，使用PowerPoint播放。
+- Speaker_Notes.docx：逐页讲稿，第3页直接播放内嵌视频，独立视频备用。
+- Run_Guide.txt：Ubuntu运行与演示步骤。
 
-成员为周湛蓝（202400130243，24.5班）、刘欣（202400130041，24.5班）、孙雪琳（202400130116，24.6班）。
-完整分工见报告与PPT第7页。
-
-可在GitHub文件页下载Word与PPTX后查看。源码、测试、参数分析材料位于仓库根目录的src、tests、tools与docs。
-视频已嵌入PPTX，独立原视频也保留在最终项目压缩包中供备用。
+2026-12-03 小组验证功能基线18f842e。b0d10e0为后续材料提交。
+本次追加通关追踪上限检查，尚需在Ubuntu重新编译验证。
+game_integration为三关入口检查，不自动模拟全部键鼠操作。

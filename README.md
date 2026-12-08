@@ -118,3 +118,9 @@ R 重置会取消切关计时。切关恢复下一关初始配置，光谱模式
 新增 spectrum_tests 检查色散顺序、分光支路、界面能量守恒和计算数量。
 原算法、三关与无窗口入口检查已在宿主机通过。
 本扩展尚未在 Ubuntu/OpenCV 图形窗口实机验证。
+
+## 最终交付材料
+
+排版检查后的报告、含视频和项目地址的PPT、逐页演讲稿及运行说明集中在 [deliverables](deliverables/README.md)。
+Word和PPTX请下载后查看，PPT视频使用已验证的Microsoft PowerPoint播放。
+报告已通过WPS渲染检查全部11页。

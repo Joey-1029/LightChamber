@@ -18,6 +18,6 @@
 <circle cx='500' cy='592' r='15' stroke='#4ee39b' stroke-width='2' fill='rgba(78,227,155,0.16)'/>
 <text x='500' y='568' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='13' fill='#4ee39b' text-anchor='middle'>R1 亮</text>
 <text x='24' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>初始：镜面 20 度，反射光斜落右下墙面，接收器未亮。</text>
-<text x='24' y='754' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>正解：镜面 45 度（按 D 五次），光束竖直下落点亮 R1，共 2 段光路。</text>
-<text x='24' y='778' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>容差：正解两侧各 5 度都会错过，最近距离 34.7 px 大于半径 15 px。</text>
+<text x='24' y='754' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>正解：按住 D 将镜面转至 45 度，光束竖直下落点亮 R1，共 2 段光路。</text>
+<text x='24' y='778' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>容差：镜面偏差约 2.15 度时光束与接收器相切，恰好相切也算命中。</text>
 </svg>

@@ -1,3 +1,4 @@
+// 面向正式关卡的回归测试。使用游戏相同的关卡构造与求值函数检查设计意图。
 #include "levels.hpp"
 #include "optics.hpp"
 
@@ -12,6 +13,7 @@ namespace ui = light_maze_ui;
 
 int failures = 0;
 
+// 累积失败数量，允许一趟测试同时报告多个关卡与参数问题。
 void check(bool value, const std::string& message) {
     if (value) {
         std::cout << "PASS " << message << "\n";
@@ -29,12 +31,14 @@ double segmentLength(const ui::Segment& segment) {
     return std::hypot(segment.b.x - segment.a.x, segment.b.y - segment.a.y);
 }
 
+// 根据线段方向归一化，使方向断言不受各段长度影响。
 ui::Point direction(const ui::Segment& segment) {
     const double length = segmentLength(segment);
     return {(segment.b.x - segment.a.x) / length, (segment.b.y - segment.a.y) / length};
 }
 }  // namespace
 
+// 从配置完整性开始，再验证参考解、几何约束、容差和第三关折射效果。
 int main() {
     const auto rounds = levels::build();
     const auto solutions = levels::solutions();
@@ -43,6 +47,7 @@ int main() {
     check(rounds.size() == 3, "three levels are configured");
     check(solutions.size() == rounds.size(), "every level has a reference solution");
     for (std::size_t i = 0; i < rounds.size(); ++i) {
+        // 逐关检查可动索引、镜长和光源方向，并求值确认初始状态可供玩家解谜。
         const auto& level = rounds[i];
         check(!level.receivers.empty(), "level " + std::to_string(i + 1) + " has a receiver");
         check(!level.movableMirrors.empty(),
@@ -77,6 +82,7 @@ int main() {
         const double index = level.surfaces[glass[0]].index;
         check(index > 1.0, "glass index is above air");
         for (std::size_t i = 0; i < glass.size(); ++i) {
+            // 依边的存储顺序检查端点相接，最后一边通过取模接至首边。
             const auto& surface = level.surfaces[glass[i]];
             shared = shared && surface.objectId == objectId && near(surface.index, index);
             const auto& next = level.surfaces[glass[(i + 1) % glass.size()]];
@@ -87,6 +93,7 @@ int main() {
     }
 
     // --- 参考正解 ---
+    // 光路段数对应一面镜子、两面镜子，以及一面镜子加两次玻璃穿越。
     const std::size_t expectedSegments[3] = {2, 3, 4};
     for (std::size_t i = 0; i < rounds.size(); ++i) {
         const auto solvedLevel = levels::solved(rounds[i], solutions[i]);
@@ -109,20 +116,30 @@ int main() {
                          near((before.a.y + before.b.y) * 0.5, pose.center.y);
         }
         check(lengthKept, "solution keeps mirror length in level " + std::to_string(i + 1));
+        // 原理标注的交互数对应连续路径的内部分界点，末段之后没有出射标注。
         check(centerKept, "solution rotates around the mirror midpoint in level " + std::to_string(i + 1));
-        for (const auto& pose : solutions[i].mirrors)
-            check(levels::reachableBySteps(rounds[i], pose),
-                  "solution angle is a multiple of 5 degrees in level " + std::to_string(i + 1));
         check(view.interactions.size() + 1 == view.segments.size(),
               "interaction list matches hit count in level " + std::to_string(i + 1));
     }
 
-    // --- 关卡 1：只有正解角度接通，相邻 5 度解不通 ---
+    // --- 关卡 1：连续角度下，正解附近有一个可命中的闭区间，两个边界对应相切 ---
     {
         const auto& level = rounds[0];
         check(near(solutions[0].mirrors[0].degrees, 45), "level 1 target angle is 45 degrees");
-        check(near(solutions[0].mirrors[0].degrees - 20, 25),
-              "level 1 needs a quarter turn of five steps");
+        // 镜面偏转 δ 时，反射方向偏转 2δ。圆心距反射点 200，故两条切线满足 200 sin(2δ) = 15。
+        const double tangentDelta = std::asin(15.0 / 200.0) * 90.0 / std::acos(-1.0);
+        for (bool spectrum : {false, true}) {
+            for (double side : {-1.0, 1.0}) {
+                const auto litAt = [&](double delta) {
+                    auto tilted = levels::withMirrorAngle(level, 4, 45.0 + side * delta);
+                    tilted.spectrum = spectrum;
+                    return levels::allIlluminated(viewOf(tilted));
+                };
+                check(litAt(tangentDelta - 0.00001), "just inside the tangent lights R1");
+                check(litAt(tangentDelta), "exact tangent lights R1");
+                check(!litAt(tangentDelta + 0.00001), "just outside the tangent misses R1");
+            }
+        }
         for (int delta = -10; delta <= 10; delta += 5) {
             if (delta == 0) continue;
             const auto shifted =
@@ -153,6 +170,7 @@ int main() {
         check(viewOf(rounds[1]).illuminated.size() == 2, "level 2 has two receivers");
         const auto solvedLevel = levels::solved(rounds[1], solutions[1]);
         const auto view = viewOf(solvedLevel);
+        // 两个目标分开断言，验证光束穿过第一处探测器后仍能传播到第二处。
         check(view.illuminated[0] && view.illuminated[1], "level 2 lights both receivers");
         check(view.interactions.size() == 2, "level 2 has two mirror interactions");
         const auto first = direction(view.segments[0]);
@@ -188,6 +206,7 @@ int main() {
         check(bend > 13.0 && bend < 17.0,
               "level 3 internal angle is about 15 degrees from the incident direction");
         check(near(exit.x, 0) && near(exit.y, 1), "level 3 exit beam is parallel to the incident beam");
+        // 入射段与出射段都接近竖直，比较它们的 x 坐标即可得到横向位移。允许范围给浮点计算和关卡几何留出余量。
         const double shift = view.segments[1].a.x - view.segments[3].a.x;
         check(shift > 20.0 && shift < 32.0, "level 3 lateral shift is between 20 and 32 pixels");
         // 折射率扫描：改变折射率会改变横向位移，说明该关依赖介质参数

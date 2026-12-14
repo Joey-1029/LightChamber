@@ -1,3 +1,4 @@
+// 离线出图与数据采集工具。复用正式关卡和求值函数生成 SVG 与 CSV。
 // 关卡与效果评估的出图与取数工具（同学 B）。
 // 只依赖 optics 与 levels，不依赖 OpenCV，可在任意有 g++ 的机器上运行。
 // 用法：light_maze_lab [输出目录]，默认 docs/figures。
@@ -40,12 +41,14 @@ const char* const kInitial = "#ef5b5b";
 const char* const kSource = "#4ec8ff";
 const char* const kAxis = "#43516b";
 
+// 集中控制输出小数位，保证图例与 CSV 中用于比较的值格式一致。
 std::string num(double value, int digits = 1) {
     std::ostringstream out;
     out << std::fixed << std::setprecision(digits) << value;
     return out.str();
 }
 
+// 将接收器中心投影到有限线段上，计算光束与目标的几何距离。
 double pointSegmentDistance(const ui::Point& p, const ui::Segment& segment) {
     const double ex = segment.b.x - segment.a.x;
     const double ey = segment.b.y - segment.a.y;
@@ -59,6 +62,7 @@ double pointSegmentDistance(const ui::Point& p, const ui::Segment& segment) {
     return std::hypot(dx, dy);
 }
 
+// 遍历整条路径求与目标的最近距离，可区分差一点命中和明显脱靶。
 double nearestDistance(const ui::TraceView& view, const ui::Point& p) {
     if (view.segments.empty()) return 1e9;
     double best = 1e9;
@@ -66,6 +70,7 @@ double nearestDistance(const ui::TraceView& view, const ui::Point& p) {
     return best;
 }
 
+// 求线段单位方向。退化线段用默认方向保护绘图与测量辅助逻辑。
 ui::Point direction(const ui::Segment& segment) {
     const double length = std::hypot(segment.b.x - segment.a.x, segment.b.y - segment.a.y);
     if (!(length > 0)) return {1, 0};
@@ -73,8 +78,10 @@ ui::Point direction(const ui::Segment& segment) {
 }
 
 // 与竖直向下方向的夹角，向右为正、向左为负，单位度。
+// 使用屏幕坐标衡量方向相对向下竖直轴的有符号偏角。
 double tiltFromVertical(const ui::Point& d) { return std::atan2(d.x, d.y) * 180.0 / pi; }
 
+// 封装 SVG 元素输出和场景坐标变换。调用者可用相同绘图逻辑画原图和放大区域。
 class Svg {
 public:
     Svg(int width, int height) : width_(width), height_(height) {
@@ -84,6 +91,7 @@ public:
               << kBackground << "'/>\n";
     }
 
+    // 调整缩放和平移，后续元素会用当前视图把关卡坐标转换到 SVG 坐标。
     void setView(double scale, double offsetX, double offsetY) {
         scale_ = scale;
         offsetX_ = offsetX;
@@ -144,6 +152,7 @@ public:
               << (bold ? " font-weight='bold'" : "") << ">" << value << "</text>\n";
     }
 
+    // 把暂存的元素内容写入完整 SVG，附带画布定义供浏览器和报告插图使用。
     void save(const std::string& path) const {
         std::ofstream file(path.c_str());
         if (!file) throw std::runtime_error("Cannot write " + path);
@@ -156,12 +165,14 @@ private:
     std::ostringstream body_;
 };
 
+// 实验关卡只有一块目标玻璃，整理出其编号后可以筛选同一物体的所有边。
 int glassObjectId(const ui::Level& level) {
     for (const auto& surface : level.surfaces)
         if (surface.material == ui::Material::Glass) return surface.objectId;
     return -1;
 }
 
+// 按场景边的既定顺序收集顶点，供 SVG 绘制玻璃填充轮廓。
 std::vector<ui::Point> glassOutline(const ui::Level& level, int objectId) {
     std::vector<ui::Point> outline;
     for (const auto& surface : level.surfaces)
@@ -170,6 +181,7 @@ std::vector<ui::Point> glassOutline(const ui::Level& level, int objectId) {
     return outline;
 }
 
+// 绘制场景中的墙与玻璃轮廓，光束和接收器由后续图层添加。
 void drawShell(Svg& svg, const ui::Level& level) {
     const int id = glassObjectId(level);
     if (id >= 0) {
@@ -191,6 +203,7 @@ void drawBeams(Svg& svg, const ui::TraceView& view, const std::string& color, do
     for (const auto& segment : view.segments) svg.segment(segment, color, width);
 }
 
+// 接收器使用求值结果中的同索引状态区分点亮与未点亮。
 void drawReceivers(Svg& svg, const ui::Level& level, const ui::TraceView& view) {
     for (std::size_t i = 0; i < level.receivers.size(); ++i) {
         const auto& receiver = level.receivers[i];
@@ -211,12 +224,14 @@ std::vector<ui::Surface> roomWalls(const ui::Level& level) {
 }
 
 // ---- 三关初始 / 正解对比图 ----
+// 在同一关卡图上叠加初始与参考解的光路，便于把关卡变化与光路变化对应起来。
 void writeLevelFigure(const std::string& directory, std::size_t index,
                       const std::vector<std::string>& notes) {
     const auto rounds = levels::build();
     const auto solutions = levels::solutions();
     const auto& level = rounds[index];
     const auto solved = levels::solved(level, solutions[index]);
+    // 初始状态和参考姿态都走正式求值接口。图表里展示的段与游戏根据相同几何算出的结果一致。
     const auto startView = levels::evaluate(level);
     const auto solvedView = levels::evaluate(solved);
 
@@ -252,6 +267,7 @@ void writeLevelFigure(const std::string& directory, std::size_t index,
 }
 
 // ---- 第 1 关镜面角度扫描 ----
+// 只改变第一关镜面角度，比较光束位置和接收器命中情况。
 void writeAngleSweep(const std::string& directory) {
     const auto rounds = levels::build();
     const auto& level = rounds[0];
@@ -260,7 +276,7 @@ void writeAngleSweep(const std::string& directory) {
 
     Svg svg(1000, 800);
     svg.text(24, 42, "第 1 关　镜面角度扫描", 24, kInk, "start", true);
-    svg.text(24, 70, "同一面镜面绕中点每 5 度旋转一次，观察接收器 R1（半径 15 px）是否点亮", 13, kMuted);
+    svg.text(24, 70, "镜面可连续旋转。图中选取五个采样角度，观察接收器 R1（半径 15 px）是否点亮", 13, kMuted);
     svg.setView(1.0, 0.0, 92.0);
     drawShell(svg, level);
     svg.segment({level.surfaces[4].a, level.surfaces[4].b}, kMirror, 3.0);
@@ -283,12 +299,13 @@ void writeAngleSweep(const std::string& directory) {
         svg.text(x + 32, 730, legend[i], 14, colors[i]);
     }
     svg.text(24, 758,
-             "只有 45 度点亮 R1；±5 度时最近距离 34.7 px、±10 度时 68.4 px，均大于接收器半径 15 px。",
+             "五个样本中只有 45 度点亮 R1。连续转动时，命中范围约为 45 ± 2.15 度，恰好相切也可点亮。",
              14, kInk);
     svg.save(directory + "/angle_sweep.svg");
 }
 
 // ---- 附加对照场景：同一入射点、不同入射角 ----
+// 构造专门用于入射角对比的平板场景，固定玻璃几何和介质编号。
 ui::Level slabScene() {
     const auto rounds = levels::build();
     ui::Level scene;
@@ -300,6 +317,7 @@ ui::Level slabScene() {
     return scene;
 }
 
+// 改变射线方向观察不同入射角，并将各组结果绘制在同一平板图中。
 void writeIncidenceFan(const std::string& directory) {
     const ui::Level base = slabScene();
     const int angles[4] = {20, 30, 40, 50};
@@ -338,6 +356,7 @@ void writeIncidenceFan(const std::string& directory) {
 }
 
 // ---- 斯涅尔定律曲线 ----
+// 绘制斯涅尔关系曲线。横轴是入射角，纵轴是折射角，并显示临界角附近的变化。
 void writeSnellCurve(const std::string& directory) {
     const double left = 120.0, right = 880.0, top = 130.0, bottom = 630.0;
     Svg svg(1000, 800);
@@ -345,6 +364,7 @@ void writeSnellCurve(const std::string& directory) {
     svg.text(24, 70, "横轴：入射角（度）　纵轴：折射角（度）　红色虚线为玻璃射向空气时的全反射临界角", 13,
              kMuted);
 
+    // 将角度从 0–90 度线性映射到绘图区。yOf 反向映射是因为 SVG 的纵坐标向下增长。
     const auto xOf = [&](double deg) { return left + deg / 90.0 * (right - left); };
     const auto yOf = [&](double deg) { return bottom - deg / 90.0 * (bottom - top); };
 
@@ -362,6 +382,7 @@ void writeSnellCurve(const std::string& directory) {
     svg.line({xOf(critical), top}, {xOf(critical), bottom}, "#ef5b5b", 1.5, true);
     svg.text(xOf(critical) + 8, top + 20, "临界角 " + num(critical, 2) + " 度", 13, "#ef5b5b");
 
+    // 分别按空气到玻璃和玻璃到空气计算曲线。超出反正弦定义域表示全反射。
     const auto plot = [&](double n, const std::string& color, bool fromGlass, double width) {
         std::ostringstream path;
         bool first = true;
@@ -396,6 +417,7 @@ void writeSnellCurve(const std::string& directory) {
 }
 
 // ---- 第 3 关不同折射率对比 ----
+// 固定第三关参考解和玻璃几何，仅改变玻璃折射率，比较出射横移与命中结果。
 void writeIndexSweep(const std::string& directory) {
     const auto rounds = levels::build();
     const auto solutions = levels::solutions();
@@ -458,6 +480,7 @@ void writeIndexSweep(const std::string& directory) {
 }
 
 // ---- 数据表 ----
+// 输出绘图对应的数据表，记录角度、折射率、位移、点亮状态及关卡汇总。
 void writeTables(const std::string& directory) {
     const auto rounds = levels::build();
     const auto solutions = levels::solutions();
@@ -476,6 +499,7 @@ void writeTables(const std::string& directory) {
         std::ofstream csv((directory + "/index_sweep.csv").c_str());
         csv << "index,entry_x,entry_y,exit_x,exit_y,inside_tilt_deg,shift_px,lit\n";
         const auto solved = levels::solved(rounds[2], solutions[2]);
+        // 折射率扫描用整数步数生成采样点，避免用浮点数持续累加作为循环终止条件。
         for (int step = 0; step <= 14; ++step) {
             const double index = 1.20 + step * 0.05;
             const auto view = levels::evaluate(levels::withGlassIndex(solved, 11, index));
@@ -494,6 +518,8 @@ void writeTables(const std::string& directory) {
         for (int incident = 0; incident <= 90; incident += 5) {
             const double radians = incident * pi / 180.0;
             const double forward = std::sin(radians) / 1.52;
+            // 超过临界角的样本用 TIR 表示，避免对大于一的值调用 asin。
+            // 玻璃射向空气时 n1/n2 大于一，sin θt 可能超过一。对应样本记录为全反射。
             const double backward = 1.52 * std::sin(radians);
             const bool tir = backward > 1.0;
             csv << incident << "," << num(std::asin(forward) * 180.0 / pi, 2) << ","
@@ -520,6 +546,7 @@ void writeTables(const std::string& directory) {
 
 }  // namespace
 
+// 命令行可指定图表目录，默认写入 docs/figures。生成异常时以非零状态退出。
 int main(int argc, char** argv) {
     const std::string directory = argc > 1 ? argv[1] : std::string("docs/figures");
     MAKE_DIR(directory.c_str());
@@ -527,16 +554,16 @@ int main(int argc, char** argv) {
     try {
         writeLevelFigure(directory, 0,
                          {"初始：镜面 20 度，反射光斜落右下墙面，接收器未亮。",
-                          "正解：镜面 45 度（按 D 五次），光束竖直下落点亮 R1，共 2 段光路。",
-                          "容差：正解两侧各 5 度都会错过，最近距离 34.7 px 大于半径 15 px。"});
+                          "正解：按住 D 将镜面转至 45 度，光束竖直下落点亮 R1，共 2 段光路。",
+                          "容差：镜面偏差约 2.15 度时光束与接收器相切，恰好相切也算命中。"});
         writeLevelFigure(directory, 1,
                          {"初始：水平光束在 x=480 处被隔墙截断，两个接收器都不亮。",
                           "正解：两面镜面均为 45 度，光路折两次（右行、下行、再右行），两个接收器同时点亮。",
                           "遮挡：第二段竖直光路从隔墙下沿 y=420 之外通过，第三段沿 y=470 右行。"});
         writeLevelFigure(directory, 2,
                          {"初始：镜面 55 度，光束斜穿玻璃后落在左下墙面，接收器未亮。",
-                          "正解：镜面 45 度把光束竖直送进倾角 40 度的玻璃，折射后出射光平行下移 25.7 px 点亮 R1。",
-                          "容差：偏离 5 度或横向偏 15 px 以上都无法命中，见 angle_sweep 与 index_sweep。"});
+                          "正解：镜面 45 度把光束竖直送进倾角 40 度的玻璃，出射光平行向左偏移 25.7 px 点亮 R1。",
+                          "容差：光路线段与接收器圆心的最近距离不超过 15 px 即命中，包括相切。"});
         writeAngleSweep(directory);
         writeIncidenceFan(directory);
         writeSnellCurve(directory);

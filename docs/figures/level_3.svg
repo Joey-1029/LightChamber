@@ -27,6 +27,6 @@
 <circle cx='554' cy='597' r='15' stroke='#4ee39b' stroke-width='2' fill='rgba(78,227,155,0.16)'/>
 <text x='554' y='573' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='13' fill='#4ee39b' text-anchor='middle'>R1 亮</text>
 <text x='24' y='730' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>初始：镜面 55 度，光束斜穿玻璃后落在左下墙面，接收器未亮。</text>
-<text x='24' y='754' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>正解：镜面 45 度把光束竖直送进倾角 40 度的玻璃，折射后出射光平行下移 25.7 px 点亮 R1。</text>
-<text x='24' y='778' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>容差：偏离 5 度或横向偏 15 px 以上都无法命中，见 angle_sweep 与 index_sweep。</text>
+<text x='24' y='754' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>正解：镜面 45 度把光束竖直送进倾角 40 度的玻璃，出射光平行向左偏移 25.7 px 点亮 R1。</text>
+<text x='24' y='778' font-family='Microsoft YaHei,Noto Sans CJK SC,sans-serif' font-size='14' fill='#e8ecf3' text-anchor='start'>容差：光路线段与接收器圆心的最近距离不超过 15 px 即命中，包括相切。</text>
 </svg>

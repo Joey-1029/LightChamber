@@ -8,11 +8,12 @@
 先检查 g++、cmake、pkg-config 以及 OpenCV 是否已安装。缺少工具时执行：
 
     sudo apt update
-    sudo apt install build-essential cmake pkg-config libopencv-dev git
+    sudo apt install build-essential cmake pkg-config libopencv-dev libx11-dev git
 
-首次下载：
+首次下载时运行以下命令。已解压源码包的同学可直接进入项目根目录，从创建 build 目录开始。下方的历史验证记录对应原仓库版本。
 
     git clone https://github.com/Joey-1029/LightChamber.git
+
     cd LightChamber
     mkdir -p build
     cd build
@@ -21,7 +22,7 @@
     ctest --output-on-failure
     ./light_maze_game
 
-测试包含 optics_tests、levels_tests、game_integration 和 spectrum_tests。game_integration 检查三关初始状态与参考解，不自动模拟键鼠交互。
+测试包含 optics_tests、levels_tests、game_integration 和 spectrum_tests。game_integration 检查三关初始状态与参考解，并用模拟帧时长和键鼠状态验证连续旋转、松键、微调、相切和切关。系统键态与窗口显示需要在桌面上验证。
 静态示例运行 ./light_maze_demo，生成 reflection_demo.svg。
 仅编译算法与关卡时，在 build 目录执行 cmake -DLIGHT_MAZE_BUILD_GAME=OFF ..。
 
@@ -29,11 +30,11 @@
 
 | 关 | 目标 | 初始配置 | 参考正解 |
 | --- | --- | --- | --- |
-| 1 Mirror link | 一面镜面把水平光束转成竖直向下，点亮 R1 | 镜面 20 度 | 镜面 45 度（同中点，按 D 五次） |
+| 1 Mirror link | 一面镜面把水平光束转成竖直向下，点亮 R1 | 镜面 20 度 | 保持中点不动，按住 D 转至约 45 度后松开 |
 | 2 Double bounce | 两面镜面折两次光路，点亮 R1 与 R2 | 镜面 25 度 / 60 度，水平光束被隔墙截断 | 两面镜面均 45 度，右行、下行、再右行 |
-| 3 Glass slab | 固定矩形玻璃块（n=1.52，倾角 40 度）后的折射，点亮 R1 | 镜面 55 度 | 镜面 45 度，折射后出射光平行下移 25.7 px |
+| 3 Glass slab | 固定矩形玻璃块（n=1.52，倾角 40 度）后的折射，点亮 R1 | 镜面 55 度 | 镜面 45 度，出射光平行向左偏移 25.7 px |
 
-可动镜面只能绕中点每次旋转 5 度（A/D）和拖动平移，因此正解角度与初始角度之差都是 5 度的整数倍。
+可动镜面可以拖动平移或绕中点连续旋转。参考角度不限制玩家的解法，实际命中取决于光路线段与接收器闭圆盘是否相交。第一关保持中点不动时，命中区间为 45° ± asin(15/200)/2，约为 42.8494° 至 47.1506°。两端相切也算命中。沿玻璃外边或只擦过顶点的光线不切换介质。
 关卡数据、参考正解与求值入口都在 src/levels.cpp，`--check` 与 levels_tests 会验证初始未通关、正解全部点亮。
 
 ## 出图与取数
@@ -54,7 +55,8 @@
 ## 操作
 
 - 左键选中镜面并拖动。
-- A/D 每次旋转 5 度。
+- 按住 A 逆时针转动，按住 D 顺时针转动，松开即停。正常速度 18°/秒，按住 Shift 微调为 2°/秒。同时按住 A 和 D 时暂停转动。
+- 选中镜面后状态栏显示当前角度，显示保留两位小数，求值使用实际角度。Ubuntu 课程虚拟机请使用 X11 桌面，启用游戏时需要 libx11-dev。
 - R 重置当前关卡。
 - H 切换法线、入射与出射方向标注。
 - 通关后 Enter/N 进入下一关，Esc 退出。

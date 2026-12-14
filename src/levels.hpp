@@ -14,6 +14,7 @@
 namespace levels {
 
 // 一面可动镜面在某一关卡中的目标位姿。surface 为该关卡 surfaces 的下标。
+// surface 指向关卡表面数组，center 与 degrees 描述同一面镜子的参考姿态。
 struct MirrorPose {
     std::size_t surface;
     light_maze_ui::Point center;
@@ -21,6 +22,7 @@ struct MirrorPose {
 };
 
 // 一关的参考正解，只描述可动镜面，长度沿用关卡初始数据。
+// 一套参考解可包含多面镜子的姿态。测试和绘图使用相同的解数据。
 struct Solution {
     std::string name;
     std::vector<MirrorPose> mirrors;
@@ -33,6 +35,7 @@ std::vector<light_maze_ui::Level> build();
 std::vector<Solution> solutions();
 
 // 关卡转换与求值：把 UI 关卡转成 optics::Scene，再调用 optics::trace。
+// toScene 转换几何，evaluate 执行追踪和探测，allIlluminated 汇总目标状态。
 optics::Scene toScene(const light_maze_ui::Level& level);
 light_maze_ui::TraceView evaluate(const light_maze_ui::Level& level);
 bool allIlluminated(const light_maze_ui::TraceView& view);
@@ -41,6 +44,7 @@ bool allIlluminated(const light_maze_ui::TraceView& view);
 light_maze_ui::Level solved(const light_maze_ui::Level& level, const Solution& solution);
 
 // 以中点和长度为基准构造一面镜面，供关卡数据与参数扫描共用。
+// 角度以度为单位，镜面以中心与全长构造，玻璃接口使用半长与半厚。
 light_maze_ui::Surface makeMirror(light_maze_ui::Point center, double length, double degrees);
 
 // 以中心、半长、半厚、倾角构造矩形玻璃块的闭合四条边，四条边共享 objectId 与折射率。
@@ -54,8 +58,5 @@ light_maze_ui::Level withMirrorAngle(const light_maze_ui::Level& level, std::siz
 
 // 参数扫描用：只改某块玻璃的折射率。
 light_maze_ui::Level withGlassIndex(const light_maze_ui::Level& level, int objectId, double index);
-
-// 判定：该关卡的可动镜面相对给定位姿是否只差 5 度的整数步（交互里 A/D 每次 5 度）。
-bool reachableBySteps(const light_maze_ui::Level& level, const MirrorPose& pose);
 
 }  // namespace levels

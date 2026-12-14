@@ -1,10 +1,8 @@
-# Final deliverables
+最终材料包括Final_Report.docx、Final_Presentation.pptx、Speaker_Notes.docx、Run_Guide.txt。PPT含内嵌视频和GitHub链接。
 
-- Final_Report.docx：最终报告，已说明功能基线与材料版本。
-- Final_Presentation.pptx：含视频及GitHub地址，使用PowerPoint播放。
-- Speaker_Notes.docx：逐页讲稿，第3页直接播放内嵌视频，独立视频备用。
-- Run_Guide.txt：Ubuntu运行与演示步骤。
+## 验收后整合记录
 
-2026-12-03 小组验证功能基线18f842e。b0d10e0为后续材料提交。
-2026年12月8日，组长对ad9eaae版本在课程Ubuntu虚拟机重新编译，四项测试全部通过，并确认三关通关、色散分光和自动循环正常。
-game_integration为三关入口检查，不自动模拟全部键鼠操作。
+刘欣在 student-a/continuous-rotation 的 ce03b9e 提交已整合。按住A/D连续旋转18°/秒，Shift微调2°/秒，松开即停；相切命中，玻璃沿边与擦顶点不误切换介质。Linux窗口新增libx11-dev依赖并使用X11桌面。
+本轮Windows/MinGW重新编译执行optics_tests、levels_tests、spectrum_tests全部通过；Ubuntu已在build-continuous重新编译，四项测试全部通过。实机记录覆盖三关通关、角度显示、光谱模式和末关循环。原四项Ubuntu通过记录对应验收前ad9eaae。Demo.mp4保留验收时画面，操作方式以新版Run_Guide为准。
+
+实机验证截图见 docs/ubuntu-validation。

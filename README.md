@@ -125,9 +125,16 @@ R 重置会取消切关计时。切关恢复下一关初始配置，光谱模式
 
 排版检查后的报告、含视频和项目地址的PPT、逐页演讲稿及运行说明集中在 [deliverables](deliverables/README.md)。
 Word和PPTX请下载后查看，PPT视频使用已验证的Microsoft PowerPoint播放。
-报告已通过WPS渲染检查全部11页。
+验收前报告通过WPS排版检查，本次更新实机截图。
 
 ## 版本对应说明
 
 18f842e 为小组在Ubuntu验证的功能基线；b0d10e0 为后续交付材料提交。两者的核心源码一致。ad9eaae统一视频说明，并为通关增加追踪上限条件，已由组长在Ubuntu复核通过。源码版本由最终压缩包内 VERSION.txt 记录，文档无需将后续材料提交误称为原实机测试版本。
 
+
+## 验收后整合记录
+
+刘欣在 student-a/continuous-rotation 的 ce03b9e 提交已整合。按住A/D连续旋转18°/秒，Shift微调2°/秒，松开即停；相切命中，玻璃沿边与擦顶点不误切换介质。Linux窗口新增libx11-dev依赖并使用X11桌面。
+本轮Windows/MinGW重新编译执行optics_tests、levels_tests、spectrum_tests全部通过；Ubuntu已在build-continuous重新编译，四项测试全部通过。实机记录覆盖三关通关、角度显示、光谱模式和末关循环。原四项Ubuntu通过记录对应验收前ad9eaae。Demo.mp4保留验收时画面，操作方式以新版Run_Guide为准。
+
+实机验证截图见 docs/ubuntu-validation。
